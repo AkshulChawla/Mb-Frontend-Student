@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { BrandLogo } from '../../components/brand/BrandLogo'
 import { Button } from '../../components/ui/Button'
 import { useAuth } from '../../context/AuthContext'
+import { DEMO_CREDENTIALS, isDemoMode } from '../../demo'
 import {
   hasFormErrors,
   validateLoginForm,
@@ -14,6 +15,7 @@ import './StudentLoginPage.css'
 export function StudentLoginPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
+  const demoMode = isDemoMode()
 
   const [identifier, setIdentifier] = useState('')
   const [mPin, setMpin] = useState('')
@@ -185,6 +187,14 @@ export function StudentLoginPage() {
             {isSubmitting ? 'Signing in…' : 'Sign in'}
           </Button>
         </form>
+
+        {demoMode ? (
+          <p className="login-page__hint" role="note">
+            Demo mode — use <span>{DEMO_CREDENTIALS.email}</span> or{' '}
+            <span>{DEMO_CREDENTIALS.phone}</span> with mPIN{' '}
+            <span>{DEMO_CREDENTIALS.mPin}</span>
+          </p>
+        ) : null}
       </main>
     </div>
   )

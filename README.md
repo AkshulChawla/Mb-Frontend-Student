@@ -1,6 +1,6 @@
 # Market Blueprints — Student Portal
 
-React (Vite + TypeScript) Student Portal. Currently includes the **Student Authentication / Login** foundation with mock auth.
+React (Vite + TypeScript) Student Portal wired to `/api/student/*`.
 
 ## Run locally
 
@@ -11,29 +11,40 @@ npm run dev
 
 Open [http://localhost:5173/student/login](http://localhost:5173/student/login).
 
-## Demo credentials
+## Demo mode (client walkthrough)
 
-- Email: `student@example.com`
-- Password: `student123`
+When the backend is unavailable, enable in-app credentials and sample data without removing the real API services.
+
+Set at build / run time:
+
+```bash
+VITE_DEMO_MODE=true
+```
+
+- Local: already set in `.env.development` (create it if missing — see `.env.example`)
+- Demo AWS build: `npm run build:demo` (uses `.env.demo`)
+- Or set `VITE_DEMO_MODE=true` in your AWS hosting / CI env before `vite build`
+
+### Demo credentials
+
+| Field | Value |
+| --- | --- |
+| Email | `demo@marketblueprints.com` |
+| Phone | `+919876543210` |
+| mPIN | `1234` |
+
+The login page shows this hint automatically when demo mode is on.
+
+Set `VITE_DEMO_MODE=false` (or omit it) to use the real backend again.
 
 ## Routes
 
 | Path | Access |
 | --- | --- |
-| `/student/login` | Guest only (redirects to dashboard if already signed in) |
-| `/student/dashboard` | Authenticated only (placeholder page) |
-
-## Architecture
-
-```
-src/
-  pages/student/          Login + temporary dashboard
-  components/auth/        ProtectedRoute, GuestRoute
-  context/AuthContext.tsx React auth state wired to the service
-  services/studentAuthService.ts  login / logout / session API surface
-  mock/mockStudents.ts    Isolated mock credentials
-  types/                  Shared student/auth types
-  utils/validation.ts     Client-side form validation
-```
-
-Swap `studentAuthService` to call a real Student Auth API later without rewriting the Login UI.
+| `/student/login` | Guest only |
+| `/student/setup-mpin` | Guest only |
+| `/student/dashboard` | Authenticated |
+| `/student/course` | Authenticated |
+| `/student/live-classes` | Authenticated |
+| `/student/recordings` | Authenticated |
+| `/student/profile` | Authenticated |

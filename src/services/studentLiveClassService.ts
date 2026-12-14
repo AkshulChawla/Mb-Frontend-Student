@@ -1,3 +1,4 @@
+import { demoDelay, getDemoLiveClasses, isDemoMode } from '../demo'
 import { apiGet, studentApiEndpoints } from './api'
 import type {
   LiveClassesPageData,
@@ -74,10 +75,16 @@ function toLiveClassesPageData(dto: LiveClassesPageDto): LiveClassesPageData {
  *
  * Joinable classes expose a YouTube `videoId` for the in-app player only.
  * The API's `liveUrl` is never stored or rendered.
+ *
+ * Demo mode returns sample live-class data without calling the network.
  */
 export const studentLiveClassService = {
   /** GET /api/student/live-classes — one call, no query params. */
   async getLiveClasses(): Promise<LiveClassesPageData> {
+    if (isDemoMode()) {
+      return demoDelay(getDemoLiveClasses())
+    }
+
     const dto = await apiGet<LiveClassesPageDto>(
       studentApiEndpoints.liveClasses,
     )
