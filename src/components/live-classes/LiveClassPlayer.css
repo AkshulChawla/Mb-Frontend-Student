@@ -1,0 +1,10 @@
+.rec-player__kicker--live {
+  color: var(--color-live);
+}
+
+.live-player__header-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.65rem;
+}

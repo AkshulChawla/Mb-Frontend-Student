@@ -1,0 +1,74 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.status-badge--upcoming {
+  background: var(--status-upcoming-bg);
+  color: var(--status-upcoming-fg);
+}
+
+.status-badge--live {
+  background: var(--status-live-bg);
+  color: var(--status-live-fg);
+}
+
+.status-badge--completed {
+  background: var(--status-completed-bg);
+  color: var(--status-completed-fg);
+}
+
+.status-badge--active {
+  background: var(--status-active-bg);
+  color: var(--status-active-fg);
+}
+
+.status-badge--available {
+  background: var(--status-available-bg);
+  color: var(--status-available-fg);
+}
+
+.status-badge--unavailable {
+  background: var(--status-unavailable-bg);
+  color: var(--status-unavailable-fg);
+}
+
+.status-badge--paused,
+.status-badge--pending,
+.status-badge--inactive {
+  background: var(--status-paused-bg);
+  color: var(--status-paused-fg);
+}
+
+.status-badge--expired {
+  background: var(--status-expired-bg);
+  color: var(--status-expired-fg);
+}
+
+.status-badge__pulse {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-live);
+  box-shadow: 0 0 0 0 rgba(196, 78, 54, 0.55);
+  animation: status-pulse 1.4s ease-out infinite;
+}
+
+@keyframes status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(196, 78, 54, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 0.4rem rgba(196, 78, 54, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(196, 78, 54, 0);
+  }
+}
