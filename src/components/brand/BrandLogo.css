@@ -1,23 +1,30 @@
 .brand-logo {
   display: block;
-  width: auto;
-  height: auto;
   object-fit: contain;
-  border-radius: 0.75rem;
+  border-radius: 1.15rem;
+  box-shadow:
+    0 0 0 1px rgba(253, 208, 44, 0.18),
+    0 12px 32px rgba(239, 99, 4, 0.22);
 }
 
 .brand-logo--lg {
-  width: min(100%, 280px);
+  width: 7.25rem;
+  height: 7.25rem;
   margin-inline: auto;
 }
 
 .brand-logo--md {
-  width: min(100%, 180px);
+  width: 5.5rem;
+  height: 5.5rem;
   margin-inline: auto;
 }
 
 .brand-logo--sm {
-  width: min(100%, 132px);
+  width: 2.75rem;
+  height: 2.75rem;
   margin-inline: 0;
-  border-radius: 0.5rem;
+  border-radius: 0.7rem;
+  box-shadow:
+    0 0 0 1px rgba(253, 208, 44, 0.22),
+    0 6px 14px rgba(239, 99, 4, 0.18);
 }

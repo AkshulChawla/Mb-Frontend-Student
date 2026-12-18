@@ -8,7 +8,7 @@ interface BrandLogoProps {
 export function BrandLogo({ className = '', size = 'lg' }: BrandLogoProps) {
   return (
     <img
-      src="/market-blueprints-logo.png"
+      src="/market-blueprints-icon.png"
       alt="Market Blueprints"
       className={`brand-logo brand-logo--${size} ${className}`.trim()}
     />

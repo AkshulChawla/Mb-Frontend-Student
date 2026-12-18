@@ -44,7 +44,10 @@ export function StudentMobileNav({ open, onClose }: StudentMobileNavProps) {
         <div className="student-mobile-nav__top">
           <Link to="/student/dashboard" className="student-sidebar__brand" onClick={onClose}>
             <BrandLogo size="sm" />
-            <p className="student-sidebar__portal">Student Portal</p>
+            <span className="student-sidebar__mark">
+              <p className="student-sidebar__product">Market Blueprints</p>
+              <p className="student-sidebar__portal">Student Portal</p>
+            </span>
           </Link>
           <button
             type="button"

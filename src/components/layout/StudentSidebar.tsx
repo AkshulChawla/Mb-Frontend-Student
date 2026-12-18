@@ -20,7 +20,10 @@ export function StudentSidebar() {
     <aside className="student-sidebar">
       <Link to="/student/dashboard" className="student-sidebar__brand">
         <BrandLogo size="sm" />
-        <p className="student-sidebar__portal">Student Portal</p>
+        <span className="student-sidebar__mark">
+          <p className="student-sidebar__product">Market Blueprints</p>
+          <p className="student-sidebar__portal">Student Portal</p>
+        </span>
       </Link>
 
       <StudentNav />
